@@ -1,0 +1,85 @@
+.hero {
+  position: relative;
+  border-radius: var(--vl-radius-xl);
+  border: 1px solid var(--vl-border);
+  /* Flat, single-tone background — no gold/purple/indigo glow layers
+     mixing colors across the card. */
+  background: #06070d;
+  overflow: hidden;
+  padding: clamp(22px, 3vw, 34px) clamp(20px, 3.5vw, 40px);
+}
+
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--vl-text-primary);
+}
+
+.subtitle {
+  margin: 0 0 10px;
+  font-size: clamp(15px, 1.6vw, 18px);
+  font-weight: 700;
+  color: var(--vl-gold-strong);
+}
+
+.description {
+  margin: 0 0 22px;
+  max-width: 46ch;
+  color: var(--vl-text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.artwork {
+  min-height: 220px;
+}
+
+@media (max-width: 991px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .artwork {
+    order: -1;
+    min-height: 160px;
+  }
+}
+
+@media (max-width: 575px) {
+  .hero {
+    padding: 18px 16px 20px;
+    border-radius: var(--vl-radius-lg);
+  }
+
+  .grid {
+    gap: 14px;
+  }
+
+  .artwork {
+    min-height: 148px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .description {
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+}

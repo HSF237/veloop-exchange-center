@@ -1,0 +1,109 @@
+@import "./variables.css";
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  /* "clip", not "hidden": overflow-hidden on ANY ancestor of a
+     position:sticky element (html/body included) implicitly computes
+     overflow-y:auto on that ancestor, turning it into its own scroll
+     container. Since that container never actually scrolls itself (the
+     real viewport scroll happens above/around it), every sticky
+     descendant — the sidebar included — resolves "stuck" against that
+     inert box instead of the page, which makes sticky behave like
+     static. "clip" prevents the horizontal overflow without creating a
+     scroll container, so it doesn't have that side effect. */
+  overflow-x: clip;
+}
+
+body {
+  background: var(--vl-bg);
+  color: var(--vl-text-primary);
+  font-family: var(--vl-font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--vl-purple-soft);
+  color: var(--vl-text-primary);
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+/* Focus visibility (accessibility requirement) */
+:focus-visible {
+  outline: 2px solid var(--vl-purple-strong);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.vl-container {
+  width: 100%;
+  max-width: var(--vl-content-max);
+  margin: 0 auto;
+}
+
+.vl-glass {
+  background: var(--vl-surface-glass);
+  border: 1px solid var(--vl-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.vl-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

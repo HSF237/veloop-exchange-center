@@ -1,0 +1,120 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--vl-bg);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  padding: 20px clamp(16px, 3vw, 32px) 60px;
+}
+
+/* ---------------------------------------------------------------------
+   One grid with named areas drives both desktop and mobile ordering.
+   Desktop keeps the exact 2-column / 3-row composition the design was
+   approved with; only the <=991px query (the same breakpoint the
+   sidebar already collapses at) reflows it into the single-column,
+   reordered mobile page described in the mobile brief.
+   ------------------------------------------------------------------- */
+.layoutGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.55fr) minmax(0, 1fr);
+  grid-template-areas:
+    "hero info"
+    "calculator calculator"
+    "conversions history"
+    "how rules";
+  gap: 20px;
+  align-items: start;
+}
+
+.areaHero,
+.areaInfo {
+  align-self: stretch;
+}
+
+.areaHero {
+  grid-area: hero;
+}
+.areaInfo {
+  grid-area: info;
+}
+.areaCalculator {
+  grid-area: calculator;
+}
+.areaConversions {
+  grid-area: conversions;
+}
+.areaHistory {
+  grid-area: history;
+}
+.areaHow {
+  grid-area: how;
+}
+.areaRules {
+  grid-area: rules;
+}
+.areaEarn {
+  grid-area: earn;
+}
+.areaSupport {
+  grid-area: support;
+}
+
+/* Existing "no room for two columns yet, but still desktop nav" fallback
+   (sidebar is still visible here — this is unchanged from the original
+   implementation). */
+@media (max-width: 1199px) {
+  .layoutGrid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "hero"
+      "info"
+      "calculator"
+      "conversions"
+      "history"
+      "how"
+      "rules";
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Mobile shell (<=991px, matching Sidebar's own collapse point): the
+   purpose-built single-column page. Order follows the mobile brief —
+   hero, balances/info, conversions, how-it-works, recent conversions,
+   earn-more-gems, rules, support — not a compressed copy of desktop.
+   ------------------------------------------------------------------- */
+@media (max-width: 991px) {
+  .content {
+    padding: 14px 16px 28px;
+  }
+
+  .contentMobile {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .layoutGrid {
+    gap: 16px;
+    grid-template-areas:
+      "hero"
+      "info"
+      "calculator"
+      "conversions"
+      "how"
+      "history"
+      "earn"
+      "rules"
+      "support";
+  }
+
+  .areaHero,
+  .areaInfo {
+    align-self: auto;
+  }
+}

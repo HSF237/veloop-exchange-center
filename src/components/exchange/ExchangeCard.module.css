@@ -1,0 +1,161 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px 18px;
+  border-radius: var(--vl-radius-lg);
+  border: 1px solid var(--vl-border);
+  background: var(--vl-bg-elevated);
+  transition: border-color var(--vl-dur-fast) var(--vl-ease), box-shadow var(--vl-dur-fast) var(--vl-ease);
+}
+
+.card:hover {
+  border-color: var(--vl-border-strong);
+  box-shadow: var(--vl-shadow-md);
+}
+
+.cardLocked {
+  opacity: 0.82;
+}
+
+/* Extra headroom above the gem/coin glyph so the top-left badge has its
+   own space instead of sitting over the gem. Only applied when a badge
+   is actually present, so plain cards keep their normal top padding. */
+.cardWithBadge {
+  padding-top: 44px;
+}
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--vl-radius-pill);
+  background: var(--vl-gold-soft);
+  color: var(--vl-gold-strong);
+  border: 1px solid var(--vl-gold-border);
+}
+
+.title {
+  margin: 16px 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vl-text-primary);
+}
+
+.rateBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+
+.gemsAmount {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--vl-purple-strong);
+}
+
+.rateArrow {
+  color: var(--vl-text-muted);
+  margin: 1px 0;
+}
+
+.vesAmount {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--vl-gold-strong);
+}
+
+.description {
+  margin: 0 0 18px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--vl-text-secondary);
+  flex: 1;
+}
+
+.cta {
+  border: none;
+  padding: 11px 14px;
+  border-radius: var(--vl-radius-md);
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition: transform var(--vl-dur-fast) var(--vl-ease), box-shadow var(--vl-dur-fast) var(--vl-ease);
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+}
+
+.cta-violet {
+  background: linear-gradient(135deg, #6b32a8, #431d70);
+  border: 1px solid rgba(167, 139, 250, 0.4);
+}
+.cta-violet:hover {
+  box-shadow: var(--vl-glow-purple);
+}
+
+.cta-blue {
+  background: linear-gradient(135deg, #1c4aa8, #0f2c6e);
+  border: 1px solid rgba(99, 169, 255, 0.4);
+}
+.cta-blue:hover {
+  box-shadow: 0 0 0 1px var(--vl-blue-border), 0 0 32px rgba(79, 142, 247, 0.22);
+}
+
+.cta-green {
+  background: linear-gradient(135deg, #146066, #0a3336);
+  border: 1px solid rgba(79, 209, 165, 0.4);
+}
+.cta-green:hover {
+  box-shadow: 0 0 0 1px var(--vl-green-border), 0 0 32px rgba(69, 201, 138, 0.22);
+}
+
+.cta-amber {
+  background: linear-gradient(135deg, #8a4c02, #4f2b01);
+  border: 1px solid rgba(246, 169, 74, 0.4);
+  color: #fff;
+}
+.cta-amber:hover {
+  box-shadow: var(--vl-glow-gold);
+}
+
+.lockedState {
+  padding-top: 4px;
+  border-top: 1px dashed var(--vl-border);
+}
+
+.lockedText {
+  margin: 10px 0 10px;
+  font-size: 12px;
+  color: var(--vl-text-secondary);
+}
+
+.lockedText strong {
+  color: var(--vl-text-primary);
+}
+
+.ctaSecondary {
+  width: 100%;
+  border: 1px solid var(--vl-border-strong);
+  background: transparent;
+  color: var(--vl-text-primary);
+  padding: 10px 14px;
+  border-radius: var(--vl-radius-md);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ctaSecondary:hover {
+  background: var(--vl-surface-glass-strong);
+}

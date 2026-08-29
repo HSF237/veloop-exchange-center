@@ -1,0 +1,661 @@
+.wrap {
+  width: 100%;
+}
+
+/* ---------------------------------------------------------------------
+   Left/right are two independently-stacking flex columns, not paired
+   grid rows. A grid-template-areas version ("amount balances" /
+   "preview connected" / "examples rules") sizes each row to its TALLER
+   cell, so a short right-column card (e.g. "Connected to your balance")
+   gets stranded with a big dead gap under it whenever its taller left-
+   column row-mate (e.g. "You Will Receive") runs longer. Letting each
+   column size itself removes that gap entirely; `order` on the cards
+   below keeps the single-column mobile reading order (amount, balances,
+   preview, connected, examples, rules) the same as before.
+
+   That still leaves the two columns' TOTAL heights uneven overall (left
+   ends up taller than right, since amount+preview+examples runs longer
+   than balances+connected+rules) — align-items:stretch makes both
+   columns stretch to match the taller one, and .rightCol's
+   justify-content:space-between spreads its 3 cards out to actually use
+   that extra height instead of leaving it as one dead void below the
+   last card.
+   ------------------------------------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2.55fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.leftCol,
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.rightCol {
+  justify-content: space-between;
+}
+
+.card {
+  position: relative;
+  border-radius: var(--vl-radius-xl);
+  border: 1px solid var(--vl-border);
+  background: var(--vl-surface-glass);
+  padding: clamp(16px, 2.2vw, 22px);
+  overflow: hidden;
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vl-text-primary);
+}
+
+/* ---- Gems Amount card ---- */
+.amountCard {
+  order: 2;
+}
+
+.amountHeadRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.amountHeading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.headingGem {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.cardSubtitle {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--vl-text-secondary);
+}
+
+.flowArt {
+  width: clamp(140px, 20vw, 220px);
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.4));
+}
+
+.inputRow {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.inputBox {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  border-radius: var(--vl-radius-lg);
+  border: 1px solid var(--vl-border-strong);
+  background: var(--vl-bg-elevated);
+  cursor: text;
+  transition: border-color var(--vl-dur-fast) var(--vl-ease), box-shadow var(--vl-dur-fast) var(--vl-ease);
+}
+
+.inputBox:focus-within {
+  border-color: var(--vl-purple-border);
+  box-shadow: var(--vl-glow-purple);
+}
+
+.inputBoxError {
+  border-color: var(--vl-red-border);
+}
+
+.inputBoxError:focus-within {
+  box-shadow: 0 0 0 1px var(--vl-red-border), 0 0 32px rgba(239, 106, 106, 0.18);
+}
+
+.inputLabel {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--vl-purple-strong);
+  text-transform: uppercase;
+}
+
+.inputMain {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--vl-text-primary);
+  font-family: inherit;
+}
+
+.inputUnit {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vl-text-muted);
+  flex-shrink: 0;
+}
+
+.clearBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: none;
+  background: var(--vl-surface-glass-strong);
+  color: var(--vl-text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.maxBtn {
+  flex-shrink: 0;
+  padding: 0 20px;
+  border-radius: var(--vl-radius-lg);
+  border: 1px solid var(--vl-purple-border);
+  background: transparent;
+  color: var(--vl-purple-strong);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--vl-dur-fast) var(--vl-ease), box-shadow var(--vl-dur-fast) var(--vl-ease);
+}
+
+.maxBtn:hover {
+  background: var(--vl-purple-soft);
+  box-shadow: var(--vl-glow-purple);
+}
+
+.availableRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--vl-text-secondary);
+}
+
+.availableValue {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--vl-purple-strong);
+}
+
+.insufficientNote {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--vl-radius-md);
+  border: 1px solid var(--vl-red-border);
+  background: var(--vl-red-soft);
+  color: var(--vl-red);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.insufficientNote svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ---- Your Balances ---- */
+.balancesCard {
+  order: 1;
+}
+
+.balanceRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+
+.balanceRowText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.balanceValue {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--vl-text-primary);
+}
+
+.balanceLabel {
+  font-size: 11.5px;
+  color: var(--vl-text-secondary);
+}
+
+.balanceDivider {
+  height: 1px;
+  background: var(--vl-border);
+}
+
+.balancesFooter {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--vl-text-muted);
+}
+
+/* ---- You Will Receive ---- */
+.previewCard {
+  order: 3;
+}
+
+.previewRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 8px 0 16px;
+}
+
+.previewSide {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.previewText {
+  display: flex;
+  flex-direction: column;
+}
+
+.previewAmount {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--vl-purple-strong);
+  line-height: 1.2;
+}
+
+.previewAmountGold {
+  color: var(--vl-gold-strong);
+}
+
+.previewUnit {
+  font-size: 11.5px;
+  color: var(--vl-text-secondary);
+}
+
+.previewArrow {
+  color: var(--vl-text-muted);
+  flex-shrink: 0;
+}
+
+.rateRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: center;
+  padding-top: 14px;
+  border-top: 1px dashed var(--vl-border);
+  font-size: 12px;
+  color: var(--vl-text-secondary);
+  text-align: center;
+}
+
+.rateRow strong {
+  color: var(--vl-text-primary);
+  font-weight: 700;
+}
+
+.afterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--vl-border);
+  font-size: 11.5px;
+  flex-wrap: wrap;
+}
+
+.afterLabel {
+  color: var(--vl-text-muted);
+}
+
+.afterValues {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--vl-text-secondary);
+}
+
+.afterValues svg,
+.afterValues img {
+  vertical-align: middle;
+}
+
+.afterSep {
+  color: var(--vl-text-muted);
+  font-weight: 400;
+}
+
+/* ---- Connected to your balance ---- */
+.connectedCard {
+  order: 4;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border-color: var(--vl-purple-border);
+  background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(8, 9, 18, 0.5));
+}
+
+.connectedIcon {
+  flex-shrink: 0;
+  color: var(--vl-purple-strong);
+  margin-top: 1px;
+}
+
+.connectedTitle {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--vl-purple-strong);
+}
+
+.connectedText {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--vl-text-secondary);
+}
+
+/* ---- Quick Examples ---- */
+.examplesCard {
+  order: 5;
+}
+
+.examplesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.exampleChip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--vl-radius-lg);
+  border: 1px solid var(--vl-border);
+  background: var(--vl-bg-elevated);
+  cursor: pointer;
+  text-align: left;
+  transition: transform var(--vl-dur-fast) var(--vl-ease), border-color var(--vl-dur-fast) var(--vl-ease);
+}
+
+.exampleChip:hover {
+  transform: translateY(-2px);
+}
+
+.exampleChipOk {
+  border-color: var(--vl-green-border);
+}
+
+.exampleChipError {
+  border-color: var(--vl-red-border);
+}
+
+/* The 4th ("extra") example chip only appears once the calculator is
+   wide enough to run its full 2-column desktop layout — see the
+   min-width:1200px override below. Hidden by default so tablet/tablet-
+   fallback keeps the original 3-example row untouched. Placed AFTER
+   .exampleChip on purpose: .exampleChip itself sets display:flex
+   unconditionally, and since these two selectors have equal
+   specificity, source order decides the tie — this has to come later
+   in the file (not just inside the media query) for "display: none" to
+   actually win at narrow widths. */
+.exampleChipExtra {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .examplesGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .exampleChipExtra {
+    display: flex;
+  }
+}
+
+.exampleBadge {
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  margin: -4px -4px 0 0;
+}
+
+.exampleChipOk .exampleBadge {
+  color: #fff;
+  background: var(--vl-green);
+}
+
+.exampleChipError .exampleBadge {
+  color: #fff;
+  background: var(--vl-red);
+}
+
+.exampleAmount {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--vl-text-primary);
+}
+
+.exampleUnit {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vl-text-secondary);
+}
+
+.exampleResultOk,
+.exampleResultError {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--vl-text-muted);
+  padding-top: 6px;
+  border-top: 1px dashed var(--vl-border);
+  width: 100%;
+}
+
+.exampleResultOk strong {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--vl-gold-strong);
+}
+
+.exampleResultError {
+  color: var(--vl-red);
+  font-weight: 700;
+}
+
+.exampleResultError small {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--vl-text-muted);
+}
+
+/* ---- Input Rules ---- */
+.rulesCard {
+  order: 6;
+  padding-right: 100px;
+}
+
+.rulesList {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rulesList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--vl-text-secondary);
+}
+
+.rulesList svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--vl-purple-strong);
+}
+
+.rulesArt {
+  position: absolute;
+  right: -6px;
+  bottom: -8px;
+  width: 108px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.5));
+}
+
+/* ---- CTA ---- */
+.ctaRow {
+  grid-column: 1 / -1;
+  order: 7;
+}
+
+.ctaBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border: none;
+  border-radius: var(--vl-radius-lg);
+  background: linear-gradient(135deg, var(--vl-purple-strong), var(--vl-purple));
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--vl-dur-fast) var(--vl-ease), opacity var(--vl-dur-fast) var(--vl-ease);
+}
+
+.ctaBtn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.ctaBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------
+   Same "no room for two columns yet" fallback breakpoint the rest of
+   the page grid already uses.
+   ------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Dissolve the column wrappers so amount/balances/preview/connected/
+     examples/rules become direct grid children again — that's what lets
+     the `order` values above interleave them into a single reading
+     column instead of stacking all of leftCol then all of rightCol. */
+  .leftCol,
+  .rightCol {
+    display: contents;
+  }
+}
+
+@media (max-width: 767px) {
+  .amountHeadRow {
+    flex-wrap: wrap;
+  }
+
+  .flowArt {
+    display: none;
+  }
+
+  .inputRow {
+    flex-direction: column;
+  }
+
+  .maxBtn {
+    width: 100%;
+    padding: 10px 20px;
+  }
+
+  .examplesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .rulesCard {
+    padding-right: clamp(16px, 2.2vw, 22px);
+  }
+
+  .rulesArt {
+    display: none;
+  }
+}
+
+@media (max-width: 575px) {
+  .input {
+    font-size: 22px;
+  }
+
+  .previewRow {
+    gap: 12px;
+  }
+
+  .previewAmount {
+    font-size: 18px;
+  }
+}

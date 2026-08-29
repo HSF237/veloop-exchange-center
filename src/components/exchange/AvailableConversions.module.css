@@ -1,0 +1,119 @@
+.section {
+  border-radius: var(--vl-radius-xl);
+  border: 1px solid var(--vl-border);
+  background: var(--vl-surface-glass);
+  padding: clamp(18px, 2.4vw, 26px);
+}
+
+.headingRow {
+  margin-bottom: 16px;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--vl-text-primary);
+}
+
+.subheading {
+  margin: 0;
+  font-size: 13px;
+  color: var(--vl-text-secondary);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+  align-items: stretch;
+}
+
+/* Grid items stretch to the row's height by default, but that stretch
+   only reaches this wrapper — ExchangeCard's own .card sizes itself to
+   its content unless told to fill this box, which is what left the
+   cards at uneven heights (badge cards taller, CTA buttons landing at
+   different rows). height:100% here + on .card is what actually
+   equalizes them. */
+.cardWrap {
+  height: 100%;
+}
+
+.banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-radius: var(--vl-radius-lg);
+  background: linear-gradient(120deg, rgba(245, 179, 66, 0.14), rgba(139, 92, 246, 0.1));
+  border: 1px solid var(--vl-gold-border);
+  overflow: visible;
+}
+
+.bannerIcon {
+  color: var(--vl-gold-strong);
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.bannerCopy {
+  position: relative;
+  z-index: 1;
+  padding-right: 120px;
+}
+
+.bannerTitle {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--vl-text-primary);
+}
+
+.bannerText {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--vl-text-secondary);
+}
+
+.bannerArt {
+  position: absolute;
+  right: 14px;
+  bottom: -10px;
+  height: 96px;
+  width: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.55));
+}
+
+@media (max-width: 767px) {
+  .bannerCopy {
+    padding-right: 0;
+  }
+
+  .bannerArt {
+    display: none;
+  }
+}
+
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+}

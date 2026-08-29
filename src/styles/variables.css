@@ -1,0 +1,77 @@
+/**
+ * VELOOP Rewards — design tokens
+ * Premium dark fintech-inspired reward system.
+ * Purple = Gems, Gold = VEs, Green = Success, Blue = Information.
+ */
+:root {
+  /* ---- surfaces ---- */
+  --vl-bg: #05070f;
+  --vl-bg-elevated: #0e1120;
+  --vl-bg-elevated-2: #141830;
+  --vl-surface-glass: rgba(255, 255, 255, 0.035);
+  --vl-surface-glass-strong: rgba(255, 255, 255, 0.055);
+  --vl-border: rgba(255, 255, 255, 0.08);
+  --vl-border-strong: rgba(255, 255, 255, 0.14);
+
+  /* ---- text ---- */
+  --vl-text-primary: #f5f6fb;
+  --vl-text-secondary: #a7abc6;
+  --vl-text-muted: #7a7e9a;
+
+  /* ---- brand accents ---- */
+  --vl-purple: #8b5cf6;
+  --vl-purple-strong: #a78bfa;
+  --vl-purple-soft: rgba(139, 92, 246, 0.16);
+  --vl-purple-border: rgba(139, 92, 246, 0.35);
+
+  --vl-gold: #f5b342;
+  --vl-gold-strong: #ffd479;
+  --vl-gold-soft: rgba(245, 179, 66, 0.14);
+  --vl-gold-border: rgba(245, 179, 66, 0.35);
+
+  --vl-blue: #4f8ef7;
+  --vl-blue-soft: rgba(79, 142, 247, 0.14);
+  --vl-blue-border: rgba(79, 142, 247, 0.35);
+
+  --vl-green: #45c98a;
+  --vl-green-soft: rgba(69, 201, 138, 0.14);
+  --vl-green-border: rgba(69, 201, 138, 0.35);
+
+  --vl-red: #ef6a6a;
+  --vl-red-soft: rgba(239, 106, 106, 0.14);
+  --vl-red-border: rgba(239, 106, 106, 0.35);
+
+  /* card-family accents used across conversion cards */
+  --vl-gem-violet: #a78bfa;
+  --vl-gem-blue: #63a9ff;
+  --vl-gem-green: #4fd1a5;
+  --vl-gem-amber: #f6a94a;
+
+  /* ---- radii ---- */
+  --vl-radius-sm: 10px;
+  --vl-radius-md: 14px;
+  --vl-radius-lg: 18px;
+  --vl-radius-xl: 22px;
+  --vl-radius-pill: 999px;
+
+  /* ---- shadows ---- */
+  --vl-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --vl-shadow-md: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --vl-shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --vl-glow-purple: 0 0 0 1px var(--vl-purple-border), 0 0 32px rgba(139, 92, 246, 0.22);
+  --vl-glow-gold: 0 0 0 1px var(--vl-gold-border), 0 0 32px rgba(245, 179, 66, 0.18);
+
+  /* ---- typography ---- */
+  --vl-font: "Inter", "Manrope", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* ---- layout ---- */
+  --vl-sidebar-w: 264px;
+  --vl-content-max: 1440px;
+  --vl-header-h: 76px;
+
+  /* ---- motion ---- */
+  --vl-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --vl-dur-fast: 160ms;
+  --vl-dur-md: 280ms;
+  --vl-dur-slow: 480ms;
+}

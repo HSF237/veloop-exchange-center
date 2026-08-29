@@ -1,0 +1,88 @@
+.promoCard {
+  position: relative;
+  padding: 16px 14px 14px;
+  border-radius: var(--vl-radius-lg);
+  background: linear-gradient(160deg, rgba(139, 92, 246, 0.16), rgba(8, 9, 18, 0.65));
+  border: 1px solid var(--vl-purple-border);
+  overflow: hidden;
+}
+
+.promoGems {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 50px;
+  height: 40px;
+}
+
+.promoGemA {
+  position: absolute;
+  right: 4px;
+  top: 2px;
+}
+.promoGemB {
+  position: absolute;
+  right: 24px;
+  top: 14px;
+  opacity: 0.85;
+}
+.promoGemC {
+  position: absolute;
+  right: 0;
+  top: 22px;
+  opacity: 0.7;
+}
+
+.promoTitle {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--vl-text-primary);
+}
+
+.promoText {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--vl-text-secondary);
+  max-width: 78%;
+}
+
+.promoBtn {
+  border: none;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--vl-radius-md);
+  background: linear-gradient(135deg, var(--vl-purple-strong), var(--vl-purple));
+  color: #fff;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: transform var(--vl-dur-fast) var(--vl-ease), box-shadow var(--vl-dur-fast) var(--vl-ease);
+}
+
+.promoBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--vl-glow-purple);
+}
+
+/* Inline placement in the mobile page flow — a little more breathing room
+   and a slightly larger heading than the tight sidebar-rail version. */
+.compact {
+  padding: 20px 20px 18px;
+  border-radius: var(--vl-radius-xl);
+}
+
+.compact .promoTitle {
+  font-size: 16px;
+}
+
+.compact .promoText {
+  font-size: 13px;
+  max-width: 68%;
+}
+
+.compact .promoGems {
+  width: 64px;
+  height: 52px;
+}

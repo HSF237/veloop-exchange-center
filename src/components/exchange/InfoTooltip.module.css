@@ -1,0 +1,50 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 2px;
+  color: var(--vl-text-muted);
+  cursor: pointer;
+  border-radius: 50%;
+  line-height: 0;
+}
+
+.trigger:hover {
+  color: var(--vl-text-secondary);
+}
+
+.bubble {
+  position: absolute;
+  z-index: 40;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 10px;
+  border-radius: var(--vl-radius-sm);
+  background: #0f1120;
+  border: 1px solid var(--vl-border-strong);
+  color: var(--vl-text-secondary);
+  font-size: 11.5px;
+  line-height: 1.5;
+  font-weight: 400;
+  box-shadow: var(--vl-shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--vl-dur-fast) var(--vl-ease), transform var(--vl-dur-fast) var(--vl-ease);
+  pointer-events: none;
+}
+
+.bubbleOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}

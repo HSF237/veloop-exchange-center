@@ -1,0 +1,109 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 4px 4px;
+}
+
+.burstWrap {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.burstRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--vl-green-border);
+  animation: ringPulse 1.6s ease-out infinite;
+}
+
+@keyframes ringPulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.checkCircle {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6fe3b8, var(--vl-green));
+  color: #06301f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 1px var(--vl-green-border), 0 0 30px rgba(69, 201, 138, 0.35);
+  z-index: 2;
+}
+
+.spark {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--vl-gold-strong);
+  top: 50%;
+  left: 50%;
+  animation: sparkOut 0.7s ease-out forwards;
+  animation-delay: 0.15s;
+  transform: rotate(calc(var(--i) * 45deg)) translate(0, 0);
+}
+
+@keyframes sparkOut {
+  0% {
+    transform: rotate(calc(var(--i) * 45deg)) translate(0, 0);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(calc(var(--i) * 45deg)) translate(0, -44px);
+    opacity: 0;
+  }
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--vl-text-primary);
+}
+
+.subtitle {
+  margin: 0 0 2px;
+  font-size: 13px;
+  color: var(--vl-text-secondary);
+}
+
+.result {
+  margin: 0 0 22px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--vl-gold-strong);
+}
+
+.continueBtn {
+  width: 100%;
+  border: none;
+  padding: 12px 16px;
+  border-radius: var(--vl-radius-md);
+  background: linear-gradient(135deg, var(--vl-purple-strong), var(--vl-purple));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.continueBtn:hover {
+  box-shadow: var(--vl-glow-purple);
+}
